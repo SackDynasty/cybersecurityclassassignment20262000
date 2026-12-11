@@ -1,92 +1,157 @@
+<!-- This line declares HTML5, which tells the web browser (a program like Chrome or Safari that displays web pages) to read this file as a modern webpage. -->
 <!doctype html>
+<!-- <html> wraps the entire webpage. lang="en" tells browsers and screen readers (software that reads pages aloud for visually impaired users) that the page language is English. -->
 <html lang="en">
+<!-- <head> holds behind-the-scenes setup information for the browser; it is not visible directly on the main page. -->
 <head>
+  <!-- Sets character encoding (the system that maps letters, numbers, and symbols to computer data) to UTF-8 so special characters and symbols display properly. -->
   <meta charset="utf-8">
+  <!-- Controls how the page scales on phones and tablets so text and layout fit smaller screens instead of shrinking tiny. -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Provides a short summary of the page that search engines (like Google) may show in search results. -->
   <meta name="description" content="Northstar Digital helps small businesses plan and improve their online presence.">
+  <!-- Suggests a dark navy color (#101b2e, a hex color code—a six-character code representing a mix of red, green, and blue light) for the browser toolbar on supported mobile devices. -->
   <meta name="theme-color" content="#101b2e">
+  <!-- Sets the title shown in the browser tab or window bar. -->
   <title>Northstar Digital | Move your business forward</title>
+  <!-- Links an external CSS (Cascading Style Sheets—the language used to control colors, fonts, spacing, and layout) file named styles.css to style this page. -->
   <link rel="stylesheet" href="styles.css">
+  <!-- Loads an external JavaScript (a programming language that adds interactivity and dynamic behavior to webpages) file named script.js. "defer" tells the browser to finish loading the HTML first before running the script. -->
   <script src="script.js" defer></script>
 </head>
+<!-- <body> contains everything visible on the webpage—text, buttons, sections, and interactive elements. -->
 <body>
+  <!-- A "skip link" lets keyboard users jump straight past the top navigation to the main content. -->
   <a class="skip-link" href="#main">Skip to content</a>
+  <!-- <header> holds the top bar of the page, typically containing the brand name/logo and navigation links. -->
   <header class="site-header">
+    <!-- Brand link that scrolls back to the #home section. aria-label gives screen readers a clear label for the link. -->
     <a class="brand" href="#home" aria-label="Northstar Digital home">
+      <!-- Decorative star symbol; aria-hidden="true" tells screen readers to skip this decorative icon so they don't read extra symbols aloud. -->
       <span class="brand-mark" aria-hidden="true">✦</span>
+      <!-- Displays the company name, using <b> (bold) to emphasize "DIGITAL". -->
       <span>NORTHSTAR <b>DIGITAL</b></span>
     </a>
+    <!-- Mobile menu button (hamburger icon ☰). JavaScript uses id="menuToggle" to open/close the menu, and aria-expanded/aria-controls help assistive tools track whether the menu is open. -->
     <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="siteNav" aria-label="Open navigation">☰</button>
+    <!-- <nav> groups the main navigation links so visitors and screen readers recognize them as site navigation. -->
     <nav id="siteNav" class="site-nav" aria-label="Main navigation">
+      <!-- Anchor links (links with # that jump to a matching id further down the page) for each page section. -->
       <a href="#services">Services</a><a href="#process">Our process</a><a href="#about">About</a>
+      <!-- Call-to-action (CTA—a button or link designed to prompt a specific action from the visitor) link jumping to the contact form. -->
       <a class="nav-cta" href="#contact">Start a project <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
 
+  <!-- <main> wraps the primary content unique to this page (excluding the shared header and footer). -->
   <main id="main">
+    <!-- Hero section: the top feature banner that introduces the brand, value proposition, and main actions. -->
     <section class="hero section" id="home">
+      <!-- Left column holding the main headline, intro text, and action buttons. -->
       <div class="hero-copy">
+        <!-- Small label above the main headline highlighting core focus areas. -->
         <p class="eyebrow"><span></span> DIGITAL STRATEGY · DESIGN · DEVELOPMENT</p>
+        <!-- Main page heading (<h1> is the most important heading on the page); <em> adds emphasis (usually italic text). -->
         <h1>Make your next move your <em>best move.</em></h1>
+        <!-- Supporting lead paragraph explaining who the business helps and how. -->
         <p class="hero-lede">We help growing businesses turn good ideas into clear, useful digital experiences.</p>
+        <!-- Container for primary and secondary action links. -->
         <div class="hero-actions">
+          <!-- Primary call-to-action button taking visitors to the contact section. -->
           <a class="button button-primary" href="#contact">Tell us what you're building <span>→</span></a>
+          <!-- Secondary text link jumping down to services. -->
           <a class="text-link" href="#services">Explore services</a>
         </div>
+        <!-- Short value statement reinforcing the brand's approach. -->
         <div class="hero-note"><span class="spark">✦</span><span>Thoughtful strategy. Practical technology. Human-first design.</span></div>
       </div>
+      <!-- Right decorative visual area built with HTML elements and CSS styling rather than a static image file. -->
       <div class="hero-art" aria-label="Abstract illustration of a glowing north star over a dark landscape">
+        <!-- Concentric orbit rings and star/horizon elements styled in CSS to create the visual graphic. -->
         <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
         <div class="star">✦</div><div class="horizon"></div>
+        <!-- Caption overlay inside the artwork box summarizing the Northstar theme. -->
         <div class="art-caption"><span>01 / THE NORTHSTAR APPROACH</span><b>Clarity creates momentum.</b></div>
       </div>
     </section>
 
+    <!-- Trust strip: a horizontal band of core values to build credibility right below the hero. -->
     <section class="trust-strip" aria-label="Our values">
       <span>BUILT AROUND YOUR GOALS</span><span>✦</span><span>DESIGNED TO BE USEFUL</span><span>✦</span><span>MADE FOR WHAT'S NEXT</span>
     </section>
 
+    <!-- Services section: showcases the three main offerings in a grid of cards. -->
     <section class="section services" id="services">
+      <!-- Section header with title on one side and a short explanation on the other. -->
       <div class="section-heading">
         <div><p class="eyebrow">WHAT WE CAN DO</p><h2>Good work starts<br>with a <em>clear plan.</em></h2></div>
         <p>Whether you're starting from scratch or improving what you already have, we focus on the next practical step.</p>
       </div>
+      <!-- Grid container holding the individual service cards. -->
       <div class="service-grid">
+        <!-- Service card 01: Digital strategy. <article> represents a self-contained item or card. -->
         <article class="service-card"><span class="card-number">01</span><div class="service-icon">⌘</div><h3>Digital strategy</h3><p>Turn a broad idea into a focused plan, with goals and priorities you can act on.</p><a href="#contact" class="card-link">Plan a project <span>↗</span></a></article>
+        <!-- Service card 02: Web design, marked with the "featured" class so CSS can highlight it. -->
         <article class="service-card featured"><span class="card-number">02</span><div class="service-icon">◇</div><h3>Web design</h3><p>Create a clear, welcoming website that helps visitors understand what you offer.</p><a href="#contact" class="card-link">Shape your website <span>↗</span></a></article>
+        <!-- Service card 03: Digital tools. -->
         <article class="service-card"><span class="card-number">03</span><div class="service-icon">⌁</div><h3>Digital tools</h3><p>Make everyday tasks easier with useful interactive features and simple workflows.</p><a href="#contact" class="card-link">Explore an idea <span>↗</span></a></article>
       </div>
     </section>
 
+    <!-- Process section: walks visitors through the three step-by-step phases of working together. -->
     <section class="process section" id="process">
+      <!-- Intro column explaining the straightforward workflow. -->
       <div class="process-intro"><p class="eyebrow">A SIMPLE PROCESS</p><h2>From first thought<br>to <em>forward motion.</em></h2><p>No mystery, no unnecessary complexity. Just a collaborative process that keeps the goal in view.</p></div>
+      <!-- Ordered steps list (01 to 03) showing how a project moves forward. -->
       <div class="steps">
+        <!-- Step 01: Listen & understand. -->
         <article><span>01</span><div><h3>Listen & understand</h3><p>We start with your audience, your goals, and the problem you're trying to solve.</p></div></article>
+        <!-- Step 02: Plan & create. -->
         <article><span>02</span><div><h3>Plan & create</h3><p>We turn the idea into a practical direction, then build and refine the experience.</p></div></article>
+        <!-- Step 03: Launch & improve. -->
         <article><span>03</span><div><h3>Launch & improve</h3><p>We check the details, share the work, and identify what could make it better next.</p></div></article>
       </div>
     </section>
 
+    <!-- About section: explains the purpose behind the sample brand and its guiding principles. -->
     <section class="about section" id="about">
+      <!-- Decorative brand mark beside the about copy. -->
       <div class="about-mark" aria-hidden="true">✦</div>
       <div><p class="eyebrow">WHY NORTHSTAR</p><h2>Technology should make things <em>clearer.</em></h2><p>Northstar Digital is a sample small-business brand built around a simple idea: good digital work should solve real problems. We value clear communication, accessible design, and tools that are easy to use.</p></div>
     </section>
 
+    <!-- Contact section: contains an interactive project planner form that runs locally in the browser. -->
     <section class="contact section" id="contact">
+      <!-- Left column introducing the planner and noting that it is a local demo. -->
       <div class="contact-copy"><p class="eyebrow">HAVE A PROJECT IN MIND?</p><h2>Let's find your <em>next step.</em></h2><p>Use the project planner to sketch out what you need. This demo runs in your browser and does not send or store your information.</p></div>
+      <!-- Form element (a container for user inputs and a submit button). id="projectForm" lets JavaScript listen for form submission. -->
       <form id="projectForm" class="project-form">
-        <label for="visitorName">Your name</label><input id="visitorName" name="name" autocomplete="name" required maxlength="80" placeholder="Alex Morgan">
+        <!-- <label> connects text to an input via the "for" attribute, improving accessibility and allowing clicking the label to focus the field. -->
+        <label for="visitorName">Your name</label>
+        <!-- Text input for the visitor's name. "required" means the browser won't submit if blank; "maxlength" caps character count; "autocomplete" helps browsers fill saved names. -->
+        <input id="visitorName" name="name" autocomplete="name" required maxlength="80" placeholder="Alex Morgan">
+
+        <!-- Email input field; type="email" asks the browser to check that the text looks like an email address. -->
         <label for="visitorEmail">Email address</label><input id="visitorEmail" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="alex@example.com">
+
+        <!-- Dropdown menu (<select>) for choosing a service type. The first <option> has value="" so "required" forces a real choice. -->
         <label for="projectType">What are you interested in?</label>
         <select id="projectType" name="project" required><option value="">Choose a service</option><option>Digital strategy</option><option>Web design</option><option>Digital tools</option><option>Not sure yet</option></select>
+
+        <!-- Multi-line text box (<textarea>) for optional project notes, set to 3 visible rows and up to 600 characters. -->
         <label for="projectNotes">A little about your idea <span>(optional)</span></label><textarea id="projectNotes" name="notes" rows="3" maxlength="600" placeholder="What would you like to make easier or better?"></textarea>
+
+        <!-- Submit button that triggers the form's submit event (handled by JavaScript). -->
         <button class="button button-primary" type="submit">Create my project summary <span>→</span></button>
+        <!-- Reassures the user that no data is sent to a server (a remote computer that hosts websites or processes data). -->
         <p class="form-note">Demo only: no message is transmitted to a server.</p>
+        <!-- Empty container where JavaScript can place a generated summary. "hidden" hides it initially; role="status" and aria-live="polite" announce updates to screen readers. -->
         <div id="formResult" class="form-result" role="status" aria-live="polite" hidden></div>
       </form>
     </section>
   </main>
 
+  <!-- <footer> holds bottom-of-page information such as branding, tagline, and copyright notice. -->
   <footer class="site-footer"><a class="brand" href="#home"><span class="brand-mark">✦</span><span>NORTHSTAR <b>DIGITAL</b></span></a><p>Clear direction for what's next.</p><span>© <span id="year"></span> Northstar Digital · Student website project</span></footer>
 </body>
 </html>
