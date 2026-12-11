@@ -1,7 +1,8 @@
-
 /* GENERAL SETTINGS */
 /* These rules apply to the entire website. */
+/* :root is a CSS selector (a pattern used to pick which HTML elements get styled) that targets the top-level document so we can store reusable values in one place. */
 :root {
+  /* CSS custom properties (also called CSS variables—named values starting with -- that can be reused across the stylesheet) for colors. */
   --navy: #101b2e;
   --navy-light: #192943;
   --gold: #d9b879;
@@ -12,14 +13,17 @@
   --body-text: #586579;
 }
 
-* {
+/* Uses box-sizing: border-box so padding and borders are included inside an element's width and height instead of adding extra size on top. */
+- {
   box-sizing: border-box;
 }
 
+/* Smooth scrolling makes anchor links (links that jump to a section on the page) glide smoothly instead of jumping abruptly. */
 html {
   scroll-behavior: smooth;
 }
 
+/* Styles the main page background, default text color, font family, and line spacing (line-height). */
 body {
   margin: 0;
   background: var(--cream);
@@ -28,11 +32,13 @@ body {
   line-height: 1.6;
 }
 
+/* Removes default link underlines and lets links inherit their surrounding text color. */
 a {
   color: inherit;
   text-decoration: none;
 }
 
+/* Makes form controls inherit the same font settings as the rest of the page instead of using browser defaults. */
 button,
 input,
 select,
@@ -40,11 +46,13 @@ textarea {
   font: inherit;
 }
 
+/* Removes the gray tap highlight box on touchscreens for buttons and links. */
 button,
 a {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* :focus-visible draws a clear gold outline when someone navigates to an interactive element using a keyboard. */
 button:focus-visible,
 a:focus-visible,
 input:focus-visible,
@@ -56,6 +64,7 @@ textarea:focus-visible {
 
 /* ACCESSIBILITY */
 /* Hides the skip link until someone uses a keyboard to reach it. */
+/* Positioned off-screen at top: -100px so sighted visitors don't see it unless tabbed to. */
 .skip-link {
   position: absolute;
   top: -100px;
@@ -66,11 +75,13 @@ textarea:focus-visible {
   color: var(--navy);
 }
 
+/* Brings the skip link into view at the top-left when focused with the keyboard. */
 .skip-link:focus {
   top: 15px;
 }
 
 /* HEADER AND NAVIGATION */
+/* Flexbox (display: flex—a layout system that arranges items in a row or column and spaces them out cleanly) lays out the brand and navigation horizontally. */
 .site-header {
   min-height: 86px;
   padding: 0 7%;
@@ -81,6 +92,7 @@ textarea:focus-visible {
   color: var(--white);
 }
 
+/* Styles the brand logo link with space between the star mark and company name. */
 .brand {
   display: inline-flex;
   align-items: center;
@@ -90,15 +102,18 @@ textarea:focus-visible {
   letter-spacing: 2px;
 }
 
+/* Colors the bold "DIGITAL" part of the brand name gold. */
 .brand b {
   color: var(--gold);
 }
 
+/* Sizes and colors the decorative star next to the brand name. */
 .brand-mark {
   color: var(--gold);
   font-size: 29px;
 }
 
+/* Arranges the main navigation links in a horizontal row with spacing between items. */
 .site-nav {
   display: flex;
   align-items: center;
@@ -106,20 +121,24 @@ textarea:focus-visible {
   font-size: 13px;
 }
 
+/* Adds a smooth 0.2-second color transition when hovering over navigation links. */
 .site-nav a {
   transition: color 0.2s ease;
 }
 
+/* :hover applies styles when the visitor moves their mouse pointer over the element. */
 .site-nav a:hover {
   color: var(--gold);
 }
 
+/* Styles the "Start a project" link as a bordered call-to-action button. */
 .site-nav .nav-cta {
   padding: 12px 19px;
   border: 1px solid var(--gold);
   color: var(--gold);
 }
 
+/* Hidden on desktop screens; shown on mobile screens via a media query (a rule that applies only at certain screen sizes). */
 .menu-toggle {
   display: none;
   padding: 7px 12px;
@@ -130,10 +149,12 @@ textarea:focus-visible {
 }
 
 /* HERO SECTION */
+/* Gives every major page section generous inner spacing (padding). */
 .section {
   padding: 100px 9%;
 }
 
+/* CSS Grid (display: grid—a two-dimensional layout system using rows and columns) splits the hero into two columns: text on the left, artwork on the right. */
 .hero {
   min-height: 610px;
   display: grid;
@@ -144,6 +165,7 @@ textarea:focus-visible {
   color: var(--white);
 }
 
+/* Styles the small uppercase category label above section headings. */
 .eyebrow {
   margin: 0 0 22px;
   color: #adbacb;
@@ -152,6 +174,7 @@ textarea:focus-visible {
   letter-spacing: 2px;
 }
 
+/* Creates a small gold dot before the eyebrow text. */
 .eyebrow span {
   display: inline-block;
   width: 7px;
@@ -161,6 +184,7 @@ textarea:focus-visible {
   background: var(--gold);
 }
 
+/* Removes default top margins on headings and paragraphs so spacing is predictable. */
 h1,
 h2,
 h3,
@@ -168,6 +192,7 @@ p {
   margin-top: 0;
 }
 
+/* Uses a serif font (a font with small decorative strokes at the ends of letters, like Georgia) for large display headings. */
 h1,
 h2 {
   font-family: Georgia, "Times New Roman", serif;
@@ -175,24 +200,28 @@ h2 {
   line-height: 1.12;
 }
 
+/* clamp() lets the main headline scale smoothly between 42px and 68px depending on viewport (visible browser window) width. */
 h1 {
   max-width: 650px;
   margin-bottom: 24px;
   font-size: clamp(42px, 5vw, 68px);
 }
 
+/* Highlights emphasized words inside h1 and h2 in gold. */
 h1 em,
 h2 em {
   color: var(--gold);
   font-weight: 400;
 }
 
+/* Constrains the hero subtitle width and softens its color for visual hierarchy. */
 .hero-lede {
   max-width: 470px;
   color: var(--muted);
   font-size: 16px;
 }
 
+/* Positions the primary button and secondary link side by side, wrapping if space gets tight. */
 .hero-actions {
   display: flex;
   align-items: center;
@@ -201,6 +230,7 @@ h2 em {
   margin: 35px 0;
 }
 
+/* Base button styling with hover movement and color transitions. */
 .button {
   display: inline-flex;
   justify-content: center;
@@ -214,19 +244,23 @@ h2 em {
   transition: transform 0.2s, background 0.2s;
 }
 
+/* Lifts the button up slightly (3 pixels) when hovered. */
 .button:hover {
   transform: translateY(-3px);
 }
 
+/* High-contrast gold primary button with dark navy text. */
 .button-primary {
   background: var(--gold);
   color: var(--navy);
 }
 
+/* Lightens the gold button slightly on hover. */
 .button-primary:hover {
   background: #edcf94;
 }
 
+/* Secondary text link in the hero area. */
 .text-link {
   color: var(--white);
   font-size: 12px;
@@ -236,6 +270,7 @@ h2 em {
   color: var(--gold);
 }
 
+/* Small note below the hero buttons summarizing the brand's philosophy. */
 .hero-note {
   display: flex;
   align-items: center;
@@ -244,6 +279,7 @@ h2 em {
   font-size: 11px;
 }
 
+/* Styles the gold sparkle icon in the hero note. */
 .spark {
   color: var(--gold);
   font-size: 19px;
@@ -251,6 +287,7 @@ h2 em {
 
 /* HERO ARTWORK */
 /* These shapes create a decorative star illustration without an image. */
+/* radial-gradient creates a circular/elliptical glow blending from lighter slate-blue in the center to dark navy at the edges. */
 .hero-art {
   position: relative;
   min-height: 400px;
@@ -261,6 +298,7 @@ h2 em {
   background: radial-gradient(ellipse, #30415a 0%, #192943 50%, #101b2e 80%);
 }
 
+/* border-radius: 50% turns a square box into a circle; position: absolute lets it float inside .hero-art. */
 .orbit {
   position: absolute;
   width: 270px;
@@ -269,14 +307,17 @@ h2 em {
   border-radius: 50%;
 }
 
+/* Rotates and stretches the first orbit ring into an oval tilted 30 degrees. */
 .orbit-one {
   transform: rotate(30deg) scaleX(1.3);
 }
 
+/* Rotates and stretches the second orbit ring in the opposite direction (-30 degrees). */
 .orbit-two {
   transform: rotate(-30deg) scaleX(1.3);
 }
 
+/* Centers the large glowing star above the orbit rings (z-index: 2 places it in front). */
 .star {
   position: relative;
   z-index: 2;
@@ -285,6 +326,7 @@ h2 em {
   text-shadow: 0 0 45px rgba(217, 184, 121, 0.8);
 }
 
+/* Draws a thin horizontal line near the bottom of the artwork box. */
 .horizon {
   position: absolute;
   right: 0;
@@ -294,6 +336,7 @@ h2 em {
   background: rgba(217, 184, 121, 0.5);
 }
 
+/* Anchors the caption text to the bottom-left corner of the artwork container. */
 .art-caption {
   position: absolute;
   right: 20px;
@@ -318,6 +361,7 @@ h2 em {
 }
 
 /* VALUES STRIP */
+/* Centers a compact horizontal bar of value statements and star separators. */
 .trust-strip {
   padding: 22px 5%;
   display: flex;
@@ -332,15 +376,18 @@ h2 em {
   letter-spacing: 1.5px;
 }
 
+/* :nth-child(even) targets every 2nd, 4th, 6th span (the star separators) and colors them gold-brown. */
 .trust-strip span:nth-child(even) {
   color: #b18d53;
 }
 
 /* SERVICES SECTION */
+/* Sets the cream background for the services section. */
 .services {
   background: var(--cream);
 }
 
+/* Places the heading on the left and the short intro paragraph on the right. */
 .section-heading {
   display: flex;
   justify-content: space-between;
@@ -349,6 +396,7 @@ h2 em {
   margin-bottom: 50px;
 }
 
+/* Sets a responsive font size range for section headings across screen sizes. */
 .section-heading h2,
 .process h2,
 .about h2,
@@ -356,6 +404,7 @@ h2 em {
   font-size: clamp(34px, 4vw, 50px);
 }
 
+/* Gives eyebrow labels on light/colored sections a warm muted gold tone. */
 .section-heading .eyebrow,
 .process .eyebrow,
 .about .eyebrow,
@@ -369,12 +418,14 @@ h2 em {
   font-size: 14px;
 }
 
+/* Creates a 3-equal-column grid for the service cards on wide screens. */
 .service-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 20px;
 }
 
+/* Styles each service card with padding, a subtle border, and a hover lift effect. */
 .service-card {
   position: relative;
   min-height: 310px;
@@ -384,11 +435,13 @@ h2 em {
   transition: transform 0.2s, box-shadow 0.2s;
 }
 
+/* Raises the card and adds a soft drop shadow when hovered. */
 .service-card:hover {
   transform: translateY(-5px);
   box-shadow: 0 12px 30px rgba(16, 27, 46, 0.09);
 }
 
+/* Inverts the middle "featured" card to dark navy with white text so it stands out. */
 .service-card.featured {
   background: var(--navy);
   color: var(--white);
@@ -433,6 +486,7 @@ h2 em {
 }
 
 /* PROCESS SECTION */
+/* Two-column dark section pairing the process overview with the three numbered steps. */
 .process {
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;
@@ -447,6 +501,7 @@ h2 em {
   font-size: 14px;
 }
 
+/* Lays out each step number beside its title and description with a bottom divider line. */
 .steps article {
   display: flex;
   gap: 25px;
@@ -473,6 +528,7 @@ h2 em {
 }
 
 /* ABOUT SECTION */
+/* Places the large star mark on the left and the brand explanation on the right. */
 .about {
   display: grid;
   grid-template-columns: 0.5fr 1.5fr;
@@ -493,6 +549,7 @@ h2 em {
 }
 
 /* CONTACT FORM */
+/* Two-column layout with instructions on the left and the interactive form card on the right. */
 .contact {
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;
@@ -507,6 +564,7 @@ h2 em {
   font-size: 14px;
 }
 
+/* Stacks form labels, inputs, and buttons vertically inside a white card. */
 .project-form {
   display: flex;
   flex-direction: column;
@@ -526,6 +584,7 @@ h2 em {
   font-weight: normal;
 }
 
+/* Full-width styling for text inputs, dropdowns, and multi-line text areas. */
 .project-form input,
 .project-form select,
 .project-form textarea {
@@ -537,6 +596,7 @@ h2 em {
   color: var(--dark-text);
 }
 
+/* Highlights the active input field when clicked or tabbed into. */
 .project-form input:focus,
 .project-form select:focus,
 .project-form textarea:focus {
@@ -544,6 +604,7 @@ h2 em {
   outline: 2px solid rgba(177, 141, 83, 0.2);
 }
 
+/* Allows dragging the textarea taller or shorter, but not horizontally wider than its container. */
 .project-form textarea {
   resize: vertical;
 }
@@ -559,6 +620,7 @@ h2 em {
   font-size: 11px;
 }
 
+/* Styles the summary box that appears after the visitor submits the form. */
 .form-result {
   margin-top: 20px;
   padding: 18px;
@@ -568,6 +630,7 @@ h2 em {
   font-size: 13px;
 }
 
+/* Keeps the summary box hidden when the HTML element has the "hidden" attribute. */
 .form-result[hidden] {
   display: none;
 }
@@ -577,12 +640,14 @@ h2 em {
   font-family: Georgia, serif;
 }
 
+/* overflow-wrap: anywhere prevents long words or emails from overflowing outside the box. */
 .form-result p {
   margin: 5px 0;
   overflow-wrap: anywhere;
 }
 
 /* FOOTER */
+/* Bottom bar displaying the brand, tagline, and copyright line. */
 .site-footer {
   min-height: 120px;
   padding: 30px 7%;
@@ -602,11 +667,13 @@ h2 em {
 
 /* MOBILE DESIGN */
 /* These rules adjust the layout for phones and smaller screens. */
+/* Applies when the screen width is 850px or narrower (tablets and smaller viewports). */
 @media (max-width: 850px) {
   .section {
     padding: 75px 6%;
   }
 
+  /* Switches two-column grids into a single stacked column. */
   .hero {
     grid-template-columns: 1fr;
     gap: 35px;
@@ -627,6 +694,7 @@ h2 em {
   }
 }
 
+/* Applies on narrow phone screens (650px wide or less) to reveal the menu button and stack cards/items. */
 @media (max-width: 650px) {
   .site-header {
     position: relative;
@@ -634,10 +702,12 @@ h2 em {
     padding: 0 6%;
   }
 
+  /* Shows the hamburger menu button on small screens. */
   .menu-toggle {
     display: block;
   }
 
+  /* Hides the navigation links by default on small screens until JavaScript adds the "open" class. */
   .site-nav {
     position: absolute;
     top: 75px;
@@ -652,6 +722,7 @@ h2 em {
     background: var(--navy-light);
   }
 
+  /* Displays the dropdown navigation menu when toggled open by JavaScript. */
   .site-nav.open {
     display: flex;
   }
@@ -671,6 +742,7 @@ h2 em {
     flex-direction: column;
   }
 
+  /* Stacks the 3 service cards into 1 column on narrow screens. */
   .service-grid {
     grid-template-columns: 1fr;
   }
@@ -705,11 +777,13 @@ h2 em {
 }
 
 /* REDUCES ANIMATIONS FOR VISITORS WHO PREFER LESS MOTION. */
+/* Respects operating system/browser settings for visitors who prefer reduced motion (helpful for motion sensitivity). */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
+  /* Shortens transitions to nearly zero so motion effects don't disorient the user. */
   *,
   *::before,
   *::after {
